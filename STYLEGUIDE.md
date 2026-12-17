@@ -72,8 +72,9 @@ iidb 262 final · 08 C 「그래도 인쇄」. 단일 페이지 인터랙티브 
 ```
 iidb262-2/
 ├─ index.html      마크업 + 짧은 JS (색역 판정 · 잉크 양 · 숫자 끌기 · 관람객 기록 · 커서)
+├─ reset.css       초기화: box-sizing · margin 0 · 기본값 정리 (맨 먼저 읽는다)
 ├─ tokens.css      값만: 타입 스케일 · 서체 · 간격 · 색 · 종이 질감 · 라이트/다크
-├─ base.css        바탕: 초기화 · color-scheme · 숨은 입력 · 버튼 · 접근성
+├─ base.css        바탕: color-scheme · 숨은 입력 · 버튼 · 접근성
 ├─ poster.css      포스터: 위계 · 고른 색 · 레이아웃 · 경고창 · 인쇄 · 반응형 · 10 출력 대기열
 ├─ STYLEGUIDE.md   이 문서
 └─ previews/       미리보기 스크린샷(페이지는 쓰지 않는다)
