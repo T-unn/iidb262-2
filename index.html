@@ -25,7 +25,7 @@
   <!-- 머리띠 -->
   <header class="masthead">
     <p><b>iidb 262 final</b></p>
-    <p class="serial">08 C</p>
+    <p class="serial"><time class="today"></time></p>
   </header>
 
   <!-- 색 정보와 헤드라인 -->
@@ -71,8 +71,7 @@
   <!-- 인쇄 대화상자 = 교정 전표 -->
   <section class="dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
     <p class="d-signal">
-      <span>교정지 № 08C-1</span>
-      <span class="date">2026 · 12 · 17</span>
+      <span>교정지 08C-1</span>
       <span class="d-stamp" aria-hidden="true"><span class="out">반려</span><span class="in">승인</span></span>
     </p>
     <h2 class="d-title" id="d-title">
@@ -122,7 +121,7 @@
     <div class="sheet" aria-hidden="true">
       <!-- 재단선 안쪽: 종이에 찍힌 포스터 -->
       <div class="print">
-        <p class="print-top"><b>iidb 262 final</b> 08 C</p>
+        <p class="print-top"><b>iidb 262 final</b> <time class="today"></time></p>
         <p class="print-code">CMYK · ΔE <output class="v-de">20</output></p>
         <p class="print-title type"><span class="ink">이 색은</span><br>
     <span class="ink">인쇄</span><span class="ink-out">되지 않</span><br>
@@ -277,6 +276,10 @@ addEventListener('pointermove', e => {
   document.documentElement.style.setProperty('--x', e.clientX + 'px');
   document.documentElement.style.setProperty('--y', e.clientY + 'px');
 });
+
+// 7. 오늘 날짜: 페이지를 연 날의 날짜를 머리띠와 인쇄된 교정지에 찍는다 (예: 2026 · 12 · 17)
+const day = new Date(), ymd = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0'));
+document.querySelectorAll('.today').forEach(t => { t.textContent = ymd.join(' · '); t.dateTime = ymd.join('-'); });
 </script>
 
 </body>
