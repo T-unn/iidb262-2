@@ -71,7 +71,8 @@ iidb 262 final · 08 C 「그래도 인쇄」. 단일 페이지 인터랙티브 
 
 ```
 iidb262-2/
-├─ index.html        마크업 + 짧은 JS (색 계산 · 숫자 끌기 · 관람객 기록 · 커서 · 날짜)
+├─ index.html        마크업
+├─ script.js         JS: 색 계산 · 숫자 끌기 · 관람객 기록 · 커서 · 날짜
 ├─ style/            읽는 순서대로
 │  ├─ reset.css      초기화: box-sizing · margin 0 · 기본값 정리
 │  ├─ tokens.css     값만: 타입 스케일 · 서체 · 간격 · 색 · 종이 질감 · 라이트/다크
@@ -482,7 +483,7 @@ linear-gradient(var(--c), var(--c)) var(--t) 0 / 1px var(--len) no-repeat
 
 ---
 
-## 10. JS — 아홉 덩어리, 약 130줄
+## 10. JS(script.js) — 아홉 덩어리, 약 130줄
 
 JS는 숫자만 계산해서 넘긴다. 색 · 모양 · 움직임은 모두 CSS가 한다.
 
@@ -513,12 +514,12 @@ JS는 숫자만 계산해서 넘긴다. 색 · 모양 · 움직임은 모두 CSS
 ## 11. 코드 설명 영상 순서 (5분)
 
 1. **콘셉트 (30초)**: 화면의 색과 잉크의 색은 다르다. 화면은 인쇄소의 출력 대기열, 경고창과 결과는 교정지.
-2. **폴더 (20초)**: `index.html` 하나와 `style/` 네 파일. 읽는 순서 = reset → tokens(값) → base(바탕) → poster(포스터).
+2. **폴더 (20초)**: `index.html`, `script.js`, 그리고 `style/` 네 파일. 읽는 순서 = reset → tokens(값) → base(바탕) → poster(포스터).
 3. **tokens.css (40초)**
    - √2 타입 스케일: `--step-0` 하나만 화면 따라 자라고, 나머지는 곱하기 · 나누기.
    - oklch 먹 단계, FOGRA39 잉크, `light-dark()`, SVG 노이즈 종이 질감.
 4. **base.css (30초)**: 화면 전체가 컨테이너(`container: poster / size`). 상태 라디오는 숨기고 `<label>`이 단추.
-5. **index.html (60초)**
+5. **index.html · script.js (60초)**
    - 라디오 네 개 = 상태 네 개(처음 · 거절 · 취소 · 인쇄).
    - `.in` / `.out` 두 벌 문장, 한 판 위의 헤드라인.
    - JS는 숫자만: RGB → oklch → 색역 판정 → CSS 변수.
