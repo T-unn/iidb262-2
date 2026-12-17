@@ -138,8 +138,8 @@
       <p class="slug">08C_그래도인쇄.pdf · 교정 1 · ISO Coated v2 · 175 lpi</p>
       <i class="reg"></i><i class="reg"></i><i class="reg"></i><i class="reg"></i>
       <p class="stamp">
-        <span class="out">그래도 인쇄<small>26 · 12 · 17 교정 1</small></span>
-        <span class="in">교정 확인<small>26 · 12 · 17 교정 1</small></span>
+        <span class="out">그래도 인쇄<small><time class="today" data-short></time> 교정 1</small></span>
+        <span class="in">교정 확인<small><time class="today" data-short></time> 교정 1</small></span>
       </p>
     </div>
     <figcaption>
@@ -277,9 +277,9 @@ addEventListener('pointermove', e => {
   document.documentElement.style.setProperty('--y', e.clientY + 'px');
 });
 
-// 7. 오늘 날짜: 페이지를 연 날의 날짜를 머리띠와 인쇄된 교정지에 찍는다 (예: 2026 · 12 · 17)
+// 7. 오늘 날짜: 페이지를 연 날의 날짜를 머리띠, 인쇄된 교정지, 종이 도장에 찍는다 (예: 2026 · 12 · 17, 도장은 26 · 12 · 17)
 const day = new Date(), ymd = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0'));
-document.querySelectorAll('.today').forEach(t => { t.textContent = ymd.join(' · '); t.dateTime = ymd.join('-'); });
+document.querySelectorAll('.today').forEach(t => { t.textContent = (t.hasAttribute('data-short') ? [ymd[0].slice(2), ...ymd.slice(1)] : ymd).join(' · '); t.dateTime = ymd.join('-'); });
 </script>
 
 </body>
