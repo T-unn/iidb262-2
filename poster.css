@@ -627,6 +627,11 @@
 .queue tr:not(.me) td { opacity: 0.55; }
 .queue .me td { background: var(--on-field); color: var(--field); font-weight: 600; }
 .queue .me td:first-child { padding-left: 0.6em; }
+.queue .me td:last-child { text-box: trim-both text alphabetic; }   /* 상태칸 한글 위아래 여백 맞추기 */
+/* 모노 글자상자(Courier Prime)에는 한글이 없어 나눔명조로 대신 그려진다. 줄 상자는 Courier Prime 기준이라
+   아래(영문 꼬리 자리)가 넓게 잡히고, 명조 한글은 위로 높이 앉는다. 그래서 위가 좁아 보인다.
+   text-box로 위는 글꼴 윗선(text), 아래는 기준선(alphabetic)까지 잘라 한글을 상자 가운데에 둔다.
+   지원하지 않는 브라우저는 이 줄을 무시하고 전과 같이 보인다. */
 .queue .me td:last-child::after { content: "▌"; margin-left: 0.3em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .queue caption { caption-side: top; padding-bottom: 0.7em; text-align: left; font-weight: 600; letter-spacing: 0.04em; }
@@ -788,13 +793,13 @@
   content: "← 숫자를 좌우로 끌어 색을 바꾸세요 →";
   display: inline-block;
   margin-left: 1em;
-  padding: 0.35em 0.6em;
+  padding: 0.45em 0.6em;   /* 잘라낸 만큼 늘려서 상자 크기는 그대로 */
   background: var(--on-field);
   color: var(--field);
   font: 400 var(--fs-meta)/1 var(--font-mono);
- 
+  text-box: trim-both text alphabetic;   /* 한글 위아래 여백 맞추기 (대기열 상태칸 주석 참고) */
   letter-spacing: 0.02em;
-  vertical-align: 0.2em;
+  vertical-align: 0.04em;   /* 잘라낸 뒤에도 상자가 전과 같은 높이에 오도록 */
   animation: hint 1.2s 2.6s backwards steps(1) infinite;
 }
 .poster[data-touched] .code::after { display: none; }

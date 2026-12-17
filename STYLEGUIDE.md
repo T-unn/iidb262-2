@@ -172,6 +172,8 @@ iidb262-2/
 
 Courier Prime에는 한글이 없어서, 고정폭 자리의 한글은 다음 순서의 나눔명조로 넘어간다(`--font-mono: "Courier Prime", "Nanum Myeongjo", …`).
 
+이때 줄 상자의 높이는 맨 앞 글꼴인 Courier Prime 기준으로 잡힌다(위 0.78em, 아래 0.34em). 명조 한글은 그보다 높이 앉아서(위 0.83em, 아래 0.12em) 검은 상자 안에서 위 여백이 좁아 보인다. 한글이 들어간 상자 두 곳, 숫자 끌기 안내(`.code::after`)와 대기열 상태칸(`.queue .me td:last-child`)에는 `text-box: trim-both text alphabetic`을 준다. 위는 글꼴 윗선, 아래는 기준선까지 잘라서 한글이 상자 가운데에 온다. 안내 상자는 잘린 만큼 padding을 0.35em에서 0.45em으로 늘리고, `vertical-align`을 0.2em에서 0.04em으로 내려 전과 같은 크기와 자리를 지킨다. `text-box`를 모르는 브라우저(지금은 파이어폭스)는 이 줄을 건너뛰고 전처럼 보인다.
+
 > 서체는 12가지 시안 중에서 골랐다(시안 페이지 `08c-exhibit-review/`).
 
 ---
