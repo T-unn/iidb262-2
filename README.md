@@ -20,8 +20,8 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 마크업 + 짧은 JS |
-| `reset.css` | 초기화 (box-sizing · margin 0 · 기본값 정리) |
-| `tokens.css` | 타입 스케일(√2) · 서체 · 간격 · 색(oklch) · 라이트/다크 |
-| `base.css` | 라이트/다크 · 버튼 · 접근성 |
-| `poster.css` | 레이아웃 · 경고창 · 인쇄 · 반응형 · 움직임 |
+| `style/reset.css` | 초기화 (box-sizing · margin 0 · 기본값 정리) |
+| `style/tokens.css` | 타입 스케일(√2) · 서체 · 간격 · 색(oklch) · 라이트/다크 |
+| `style/base.css` | 화면 · 라이트/다크 · 상태 라디오 · 단추 · 접근성 |
+| `style/poster.css` | 부품별(위계 · 색 · 뼈대 · 대기열 · 경고창 · 취소 · 인쇄 · 커서) + 반응형 |
 | `STYLEGUIDE.md` | 디자인 시스템과 코드 설명 |

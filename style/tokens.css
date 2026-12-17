@@ -1,6 +1,6 @@
 /* =============================================================
    tokens.css — 디자인 토큰
-   값만 모아 둔 파일. 어떤 값을 어디에 쓸지는 poster.css가 정한다.
+   값만 모아 둔 파일. 어떤 값을 어디에 쓸지는 base.css · poster.css가 정한다.
    1 타입 스케일   2 서체 · 행간 · 간격   3 색(oklch)   4 라이트/다크
    ============================================================= */
 
@@ -31,8 +31,8 @@
   --font-sans:  "Nanum Myeongjo", "Noto Serif KR", serif;               /* 나눔명조: 책 조판 같은 한글 */
   --font-mono:  "Courier Prime", "Nanum Myeongjo", ui-monospace, monospace;  /* 쿠리어: 타자기로 친 교정지 */
 
-  --leading-tight: 0.92;   /* 헤드라인: 줄을 바짝 붙인다 */
-  --leading-snug:  1.25;   /* 제목 */
+  --leading-tight: 0.95;   /* 헤드라인: 줄을 바짝 붙인다 */
+  --leading-snug:  1.1;    /* 경고창 제목 */
   --leading-body:  1.55;   /* 본문 */
 
   /* 간격도 같은 스케일을 쓴다 */
