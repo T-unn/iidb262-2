@@ -625,7 +625,6 @@
   align-self: end;
   font: 800 14.4cqi/var(--leading-tight) var(--font-sans);
   letter-spacing: -0.05em;
-  mix-blend-mode: multiply;                      /* 글자도 잉크처럼 */
 }
 /* 교정부호: 색 정보에 빨간 동그라미, 여백으로 선을 빼서 메모 */
 [data-gamut="out"] .print-code::before {
