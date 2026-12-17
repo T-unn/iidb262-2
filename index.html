@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>그래도 인쇄 — 이 색은 인쇄되지 않습니다 · iidb 262 final</title>
+  <meta name="description" content="iidb 262 final · 08 C. 화면의 색을 골라 인쇄해 보는 포스터. 종이에 옮길 수 없는 색이면 경고창이 뜬다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Courier+Prime:wght@400;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<!-- 포스터 = 교정지 한 장. 바탕 전체가 화면의 색. data-gamut: 고른 색이 잉크로 찍히면 in, 아니면 out (JS가 바꾼다) -->
+<main class="poster" data-gamut="out">
+
+  <!-- 상태: 화면에서는 숨기고, 아래 <label>들이 대신 눌린다 -->
+  <input class="state" type="radio" name="job" id="job-idle" aria-label="처음으로">
+  <input class="state" type="radio" name="job" id="job-refuse" aria-label="인쇄 (인쇄할 수 없는 색이면 거절된다)">
+  <input class="state" type="radio" name="job" id="job-cancel" aria-label="인쇄 취소">
+  <input class="state" type="radio" name="job" id="job-print" aria-label="인쇄">
+
+  <!-- 머리띠 -->
+  <header class="masthead">
+    <p><b>iidb 262 final</b></p>
+    <p class="serial">08 C</p>
+  </header>
+
+  <!-- 색 정보와 헤드라인 -->
+  <div class="data">
+    <!-- 색 고르기: 화면의 빛 R G B 세 숫자를 좌우로 끌어서 바꾼다 (피그마처럼). 키보드는 ←→, Shift는 10배 -->
+    <p class="code">rgb(<span class="num" data-k="r" tabindex="0" role="slider" aria-label="빨강 R"
+      aria-valuemin="0" aria-valuemax="255" aria-valuenow="0">0</span> <span class="num" data-k="g" tabindex="0"
+      role="slider" aria-label="초록 G" aria-valuemin="0" aria-valuemax="255" aria-valuenow="255">255</span> <span
+      class="num" data-k="b" tabindex="0" role="slider" aria-label="파랑 B" aria-valuemin="0" aria-valuemax="255"
+      aria-valuenow="0">0</span>)</p>
+    <!-- 판정 한 줄: 종이 위의 색과 얼마나 다른가 -->
+    <p class="verdict">
+      <span class="out">종이와 ΔE <output class="v-de">20</output>만큼 떨어진 색</span>
+      <span class="in">종이와 같은 색</span>
+    </p>
+  </div>
+  <!-- 헤드라인: 두 문장의 글자를 한 판에 모두 놓고, 지금 문장의 글자만 잉크로 찍는다. 나머지는 따라 쓰기처럼 옅게
+       이 색은 / 인쇄[되지 않] / [됩][습]니다.   밖: 인쇄되지 않습니다.   안: 인쇄됩니다. -->
+  <h1 class="headline">
+    <span class="sr out">이 색은 인쇄되지 않습니다.</span><span class="sr in">이 색은 인쇄됩니다.</span>
+    <span class="type" aria-hidden="true"><span class="ink">이 색은</span><br>
+    <span class="ink">인쇄</span><span class="ink-out">되지 않</span><br>
+    <span class="ink-in">됩</span><span class="ink-out">습</span><span class="ink">니다.</span></span>
+  </h1>
+
+  <!-- 화면 가장자리의 인쇄 표시: 네 모서리 재단선 + 양옆 핀 마크 -->
+
+  <!-- 출력 대기열: 앞 관람객들이 고른 색이 위에 쌓이고(JS), 맨 아래 줄이 지금 이 화면의 작업 -->
+  <table class="queue" aria-label="출력 대기열">
+    <caption>출력 <output class="v-total">0</output> · 그래도 인쇄 <output class="v-anyway">0</output> · 화면에 남김 <output class="v-cancel">0</output></caption>
+    <thead><tr><th>번호</th><th>색</th><th>ΔE</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr class="me"><td><output class="v-job">0801</output></td><td><i class="q-chip"></i><output class="v-code">rgb(0 255 0)</output></td><td><output class="v-de">20</output></td><td>
+        <span class="st-idle"><span class="out">▲ 색역 경고</span><span class="in">● 출력 준비</span></span>
+        <span class="st-cancel">■ 보류</span>
+        <span class="st-print"><span class="out">▶ 그래도 인쇄</span><span class="in">▶ 출력 완료</span></span>
+      </td></tr>
+    </tbody>
+  </table>
+  <p class="rip" aria-hidden="true"><span>RIP</span><i class="rip-bar"></i><span class="rip-msg"><span class="out">색역 검사에서 멈춤</span><span class="in">색역 검사 통과</span></span></p>
+  <div class="marks" aria-hidden="true"></div>
+
+  <!-- 인쇄 대화상자 = 교정 전표 -->
+  <section class="dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
+    <p class="d-signal">
+      <span>교정지 № 08C-1 · <span class="out">반려</span><span class="in">통과</span></span>
+      <span class="date">2026 · 12 · 17</span>
+    </p>
+    <h2 class="d-title" id="d-title">
+      <span class="out"><span class="anyway">그래도</span>인쇄하시겠습니까?</span>
+      <span class="in">이 색으로 인쇄하시겠습니까?</span>
+    </h2>
+    <p class="d-msg" id="d-msg">
+      <span class="out">종이에는 이 색 대신 아래의 잉크 색이 찍힙니다.</span>
+      <span class="in">인쇄해도 눈으로는 차이를 알 수 없습니다.</span>
+    </p>
+
+    <p class="d-swatch">
+      <i class="chip chip-screen"></i> 화면 →
+      <i class="chip chip-ink"></i> 잉크
+      <b>ΔE <output class="v-de">20</output></b>
+    </p>
+
+    <ul class="preflight" aria-label="점검 결과">
+      <li class="pf-gamut"><span>색</span><b><span class="out">✕</span><span class="in">✓</span></b></li>
+      <li><span>해상도</span><b>✓ 벡터</b></li>
+      <li><span>글꼴</span><b>✓ 포함</b></li>
+      <li><span>재단 여유</span><b>✓ 3 mm</b></li>
+    </ul>
+    <dl class="d-settings">
+      <div><dt>색상</dt><dd>CMYK 4도 · ISO Coated v2</dd></div>
+      <div><dt>판</dt><dd class="plates-line">C <output class="v-ink" data-i="0">40</output> · M <output class="v-ink" data-i="1">0</output> · Y <output class="v-ink" data-i="2">47</output> · K <output class="v-ink" data-i="3">25</output></dd></div>
+      <div><dt>렌더링 의도</dt><dd>상대 색도 · 가장 가까운 색으로</dd></div>
+      <div><dt>용지</dt><dd>A4 · 코팅지 150g</dd></div>
+    </dl>
+    <!-- 인쇄 단추 두 개: 인쇄할 수 없는 색이면 먼저 '인쇄'(거절됨)가, 거절된 뒤에는 '그래도 인쇄'가 보인다. 도장은 인쇄 단추 위에 찍힌다 -->
+    <div class="d-actions">
+      <p class="d-stamp" aria-hidden="true"><span class="out">반려</span><span class="in">승인</span></p>
+      <label class="btn" for="job-cancel">화면에 두기</label>
+      <label class="btn btn-primary btn-try" for="job-refuse">인쇄</label>
+      <label class="btn btn-primary btn-go" for="job-print"><span class="anyway">그래도</span>인쇄</label>
+    </div>
+  </section>
+
+  <!-- 취소했을 때 -->
+  <p class="toast" role="status">
+    <span>이 색은 화면에 두었습니다.</span>
+    <label class="btn" for="job-idle">다시 인쇄하기</label>
+  </p>
+
+  <!-- 인쇄했을 때: 화면 위에 책상이 깔리고 교정지가 올라온다 -->
+  <div class="desk" aria-hidden="true"></div>
+  <figure class="output">
+    <div class="sheet" aria-hidden="true">
+      <!-- 재단선 안쪽: 종이에 찍힌 포스터 -->
+      <div class="print">
+        <p class="print-top"><b>iidb 262 final</b> 08 C</p>
+        <p class="print-code">CMYK · ΔE <output class="v-de">20</output></p>
+        <p class="print-title type"><span class="ink">이 색은</span><br>
+    <span class="ink">인쇄</span><span class="ink-out">되지 않</span><br>
+    <span class="ink-in">됩</span><span class="ink-out">습</span><span class="ink">니다.</span></p>
+      </div>
+      <!-- 재단선 바깥: 컬러 바 · 판마다 잉크 양 · 작업 정보(슬러그) · 핀 마크 · 도장 -->
+      <p class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+      <ul class="plates">
+        <li><b>C</b><output class="v-ink" data-i="0">40</output></li>
+        <li><b>M</b><output class="v-ink" data-i="1">0</output></li>
+        <li><b>Y</b><output class="v-ink" data-i="2">47</output></li>
+        <li><b>K</b><output class="v-ink" data-i="3">25</output></li>
+      </ul>
+      <p class="slug">08C_그래도인쇄.pdf · 교정 1 · ISO Coated v2 · 175 lpi</p>
+      <i class="reg"></i><i class="reg"></i><i class="reg"></i><i class="reg"></i>
+      <p class="stamp">
+        <span class="out">그래도 인쇄<small>26 · 12 · 17 교정 1</small></span>
+        <span class="in">교정 확인<small>26 · 12 · 17 교정 1</small></span>
+      </p>
+    </div>
+    <figcaption>
+      <p>
+        <i class="chip chip-screen"></i>
+        <span class="out"><b>인쇄했습니다.</b> 종이 위의 색은 화면의 색과 ΔE <output class="v-de">20</output>만큼 다릅니다.</span>
+        <span class="in"><b>인쇄했습니다.</b> 종이 위의 색은 화면의 색과 거의 같습니다.</span>
+      </p>
+      <label class="btn" for="job-idle">처음으로</label>
+    </figcaption>
+  </figure>
+
+  <div class="cursor" aria-hidden="true"><i></i></div>
+</main>
+
+<script>
+// 1. 인쇄 색역(FOGRA39 코팅지)의 근사 모형
+//    여섯 잉크 조합(R Y G C B M)의 가장 진한 점 [색상 h, 명도 L, 채도 C]. 그 사이는 직선으로 잇는다
+const CUSP = [[26.6, .562, .215], [102.3, .897, .196], [158.9, .548, .189],
+              [222.1, .607, .209], [280.4, .362, .132], [357.4, .577, .232]];
+const PAPER = .957, BLACK = .25;          // 종이 흰색과 먹의 명도
+
+function cusp(h) {                       // 색상 h에서 잉크가 가장 진한 점 [L, C]
+  const t = [[CUSP[5][0] - 360, ...CUSP[5].slice(1)], ...CUSP, [CUSP[0][0] + 360, ...CUSP[0].slice(1)]];
+  const i = t.findIndex(p => p[0] >= h), a = t[i - 1], b = t[i], k = (h - a[0]) / (b[0] - a[0]);
+  return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+}
+function toInk(l, c, h) {                // 화면 색 → 가장 가까운 잉크 색 [L, C]
+  const [L0, C0] = cusp(h), E = l > L0 ? PAPER : BLACK;   // 위쪽 변은 종이, 아래쪽 변은 먹으로
+  const t = Math.max(0, (c * (L0 - E) - C0 * (l - E)) / (c * (L0 - E) + C0 * (L0 - l)));
+  return [l + t * (L0 - l), c * (1 - t)];                 // 색역 밖이면 진한 점 쪽으로 끌어당긴다
+}
+
+// 2. 종이 위의 색 → 네 판의 잉크 양 0~1. 브라우저에게 RGB로 바꿔 달라고 한 뒤, 가장 단순한 공식으로
+const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+function plates(l, c, h) {
+  pen.fillStyle = `oklch(${l} ${c} ${h})`;
+  pen.fillRect(0, 0, 1, 1);
+  const rgb = [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => x / 255);
+  const k = 1 - Math.max(...rgb);
+  return [...rgb.map(x => k < 1 ? (1 - x - k) / (1 - k) : 0), k];   // C M Y K
+}
+
+// 3. 고른 색(화면의 빛 R G B)을 oklch로 바꿔 포스터에 칠한다
+const poster = document.querySelector('.poster');
+const START = { r: 0, g: 255, b: 0 };                           // 처음 색 #00FF00
+const v = { ...START };                                          // 지금 색
+let now = {};                                                    // 지금 색의 oklch와 ΔE (기록할 때 쓴다)
+function toOklch(r, g, b) {              // sRGB 0~255 → [L 0~1, C, h]. OKLab 공식(Björn Ottosson)을 그대로 옮겼다
+  const [R, G, B] = [r, g, b].map(x => (x /= 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+  const a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const z = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, Math.hypot(a, z), (Math.atan2(z, a) * 180 / Math.PI + 360) % 360];
+}
+function paint() {
+  const [l, c, h] = toOklch(v.r, v.g, v.b), [pl, pc] = toInk(l, c, h), de = Math.hypot(l - pl, c - pc) * 100;
+  now = { ...v, l, c, h, de: Math.round(de) };
+  poster.style.cssText = `--l:${l}; --c:${c}; --h:${h}; --pl:${pl}; --pc:${pc}`;
+  poster.dataset.gamut = de < 0.5 ? 'in' : 'out';
+  document.querySelectorAll('.num').forEach(n => { n.textContent = v[n.dataset.k]; n.setAttribute('aria-valuenow', v[n.dataset.k]); });
+  document.querySelectorAll('.v-de').forEach(o => o.value = now.de);
+  document.querySelector('.v-code').value = `rgb(${v.r} ${v.g} ${v.b})`;
+  const ink = plates(pl, pc, h);
+  document.querySelectorAll('.v-ink').forEach(o => o.value = Math.round(ink[o.dataset.i] * 100));   // 퍼센트
+  document.getElementById('job-idle').checked = true;      // 색을 바꾸면 대화상자가 처음부터 다시 뜬다
+  queue();
+}
+function nudge(k, steps) {               // R G B 중 하나를 한 칸씩. 0~255
+  awake();
+  v[k] = Math.min(Math.max(v[k] + steps, 0), 255);
+  paint();
+}
+
+// 4. 숫자를 좌우로 끈다: 1px = 한 칸
+document.querySelectorAll('.num').forEach(n => {
+  let x0 = null;
+  n.addEventListener('pointerdown', e => { x0 = e.clientX; n.setPointerCapture(e.pointerId); });
+  n.addEventListener('pointermove', e => {
+    if (x0 === null) return;
+    nudge(n.dataset.k, Math.round(e.clientX - x0) * (e.shiftKey ? 10 : 1));
+    x0 = e.clientX;
+  });
+  n.addEventListener('pointerup', () => x0 = null);
+  n.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (d) { e.preventDefault(); nudge(n.dataset.k, d * (e.shiftKey ? 10 : 1)); }
+  });
+});
+// 전시장: 누군가 만지면 안내를 숨기고, 1분 동안 아무도 안 만지면 처음 색 · 처음 화면으로 돌아간다
+let idle;
+function awake() {
+  poster.dataset.touched = '';
+  clearTimeout(idle);
+  idle = setTimeout(() => { Object.assign(v, START); paint(); delete poster.dataset.touched; }, 60000);
+}
+
+// 5. 관람객 기록: 인쇄하거나 화면에 둘 때마다 한 줄씩 남겨 대기열 위에 쌓는다 (이 브라우저에 저장, 주소 끝에 ?reset 이면 비움)
+const KEY = 'print-anyway-log-rgb';
+const store = (() => { try { return localStorage; } catch { return null; } })();   // 저장이 막힌 곳에서는 이번 방문만 기억
+if (location.search.includes('reset')) store?.removeItem(KEY);
+const log = JSON.parse(store?.getItem(KEY) || '[]');
+const pad = n => String(n).padStart(4, '0');
+function queue() {
+  const busy = poster.matches(':has(#job-cancel:checked, #job-print:checked)');   // 인쇄·취소한 뒤면 마지막 기록이 곧 지금 줄
+  const past = log.slice(0, busy ? -1 : log.length).slice(-3);
+  const rows = past.map(j => `<tr><td>${pad(j.n)}</td><td><i class="q-chip" style="--l:${j.l};--c:${j.c};--h:${j.h}"></i>`
+    + `rgb(${j.r} ${j.g} ${j.b})</td><td>${j.de}</td>`
+    + `<td>${j.job === 'cancel' ? '■ 보류' : j.de ? '▶ 그래도 인쇄' : '▶ 출력 완료'}</td></tr>`);
+  while (rows.length < 3) rows.unshift('<tr class="empty"><td>····</td><td>—</td><td></td><td>비어 있음</td></tr>');
+  if (rows.join('') !== queue.last) {                                  // 바뀔 때만 다시 그린다(끄는 동안 깜빡이지 않게)
+    document.querySelectorAll('.queue tbody tr:not(.me)').forEach(r => r.remove());
+    document.querySelector('.queue .me').insertAdjacentHTML('beforebegin', queue.last = rows.join(''));
+  }
+  document.querySelector('.v-job').value = pad((log.at(-1)?.n ?? 800) + (busy ? 0 : 1));
+  document.querySelector('.v-total').value = log.filter(j => j.job === 'print').length;
+  document.querySelector('.v-anyway').value = log.filter(j => j.job === 'print' && j.de).length;
+  document.querySelector('.v-cancel').value = log.filter(j => j.job === 'cancel').length;
+}
+document.querySelectorAll('.state').forEach(r => r.addEventListener('change', () => {
+  awake();
+  if (r.id === 'job-cancel' || r.id === 'job-print') {               // '인쇄'가 거절된 것은 기록하지 않는다
+    log.push({ n: (log.at(-1)?.n ?? 800) + 1, ...now, job: r.id.slice(4) });
+    store?.setItem(KEY, JSON.stringify(log.slice(-200)));
+  }
+  queue();
+}));
+paint();
+
+// 6. 맞춰찍기 커서: 포인터 위치만 CSS 변수로 넘긴다
+addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--x', e.clientX + 'px');
+  document.documentElement.style.setProperty('--y', e.clientY + 'px');
+});
+</script>
+
+</body>
+</html>
