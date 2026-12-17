@@ -71,8 +71,9 @@
   <!-- 인쇄 대화상자 = 교정 전표 -->
   <section class="dialog" role="alertdialog" aria-labelledby="d-title" aria-describedby="d-msg">
     <p class="d-signal">
-      <span>교정지 № 08C-1 · <span class="out">반려</span><span class="in">통과</span></span>
+      <span>교정지 № 08C-1</span>
       <span class="date">2026 · 12 · 17</span>
+      <span class="d-stamp" aria-hidden="true"><span class="out">반려</span><span class="in">승인</span></span>
     </p>
     <h2 class="d-title" id="d-title">
       <span class="out"><span class="anyway">그래도</span>인쇄하시겠습니까?</span>
@@ -101,9 +102,8 @@
       <div><dt>렌더링 의도</dt><dd>상대 색도 · 가장 가까운 색으로</dd></div>
       <div><dt>용지</dt><dd>A4 · 코팅지 150g</dd></div>
     </dl>
-    <!-- 인쇄 단추 두 개: 인쇄할 수 없는 색이면 먼저 '인쇄'(거절됨)가, 거절된 뒤에는 '그래도 인쇄'가 보인다. 도장은 인쇄 단추 위에 찍힌다 -->
+    <!-- 인쇄 단추 두 개: 인쇄할 수 없는 색이면 먼저 '인쇄'(거절됨)가, 거절된 뒤에는 '그래도 인쇄'가 보인다 -->
     <div class="d-actions">
-      <p class="d-stamp" aria-hidden="true"><span class="out">반려</span><span class="in">승인</span></p>
       <label class="btn" for="job-cancel">화면에 두기</label>
       <label class="btn btn-primary btn-try" for="job-refuse">인쇄</label>
       <label class="btn btn-primary btn-go" for="job-print"><span class="anyway">그래도</span>인쇄</label>
