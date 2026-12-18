@@ -1,55 +1,44 @@
-/* =============================================================
-   tokens.css — 디자인 토큰
-   값만 모아 둔 파일. 어떤 값을 어디에 쓸지는 base.css · poster.css가 정한다.
-   1 타입 스케일   2 서체 · 행간 · 간격   3 색(oklch)   4 라이트/다크
-   ============================================================= */
-
-/* 1. 타입 스케일 ------------------------------------------------
-   한 단계의 비율은 √2, A판 종이의 가로:세로 비율이다.
-   A4를 반으로 접으면 A5가 되듯, 한 단계 내려갈 때마다 ÷√2.
-   --step-0(본문)만 화면의 짧은 변(vmin)을 따라 자라고,
-   나머지는 모두 --step-0에 √2를 곱하거나 나눈 값이다.
-   큰 화면(전시 모니터 · 노트북)은 24px 밑으로 줄지 않는다. 그보다 작은 화면은 모바일 모드: 16 → 22px. */
+/* 1. 타입 스케일 */
 :root {
   --ratio: 1.414;
-  --step-0:  clamp(1rem, 0.5rem + 1.25vmin, 1.375rem);  /*  16 → 22px  */
-  --step--1: calc(var(--step-0) / var(--ratio));         /*  11 → 16px  */
-  --step-1:  calc(var(--step-0) * var(--ratio));         /*  23 → 31px  */
-  --step-2:  calc(var(--step-1) * var(--ratio));         /*  32 → 44px  */
-  --step-3:  calc(var(--step-2) * var(--ratio));         /*  45 → 62px  */
-  --step-4:  calc(var(--step-3) * var(--ratio));         /*  64 → 88px  */
-  --step-5:  calc(var(--step-4) * var(--ratio));         /*  91 → 124px */
-  --step-6:  calc(var(--step-5) * var(--ratio));         /* 128 → 176px */
-  --step-7:  calc(var(--step-6) * var(--ratio));         /* 181 → 249px */
+  --step-0: clamp(1rem, 0.5rem + 1.25vmin, 1.375rem); /*  16 → 22px  */
+  --step--1: calc(var(--step-0) / var(--ratio)); /*  11 → 16px  */
+  --step-1: calc(var(--step-0) * var(--ratio)); /*  23 → 31px  */
+  --step-2: calc(var(--step-1) * var(--ratio)); /*  32 → 44px  */
+  --step-3: calc(var(--step-2) * var(--ratio)); /*  45 → 62px  */
+  --step-4: calc(var(--step-3) * var(--ratio)); /*  64 → 88px  */
+  --step-5: calc(var(--step-4) * var(--ratio)); /*  91 → 124px */
+  --step-6: calc(var(--step-5) * var(--ratio)); /* 128 → 176px */
+  --step-7: calc(var(--step-6) * var(--ratio)); /* 181 → 249px */
 }
-@media (min-width: 80rem) and (min-height: 45rem), (min-width: 60rem) and (min-height: 90rem) {   /* 1280×720보다 큰 가로 화면, 960×1440보다 큰 세로 화면: 24 → 32px, 더 줄지 않는다 */
-  :root { --step-0: clamp(1.5rem, 0.5rem + 1.6vmin, 2rem); }
+@media (min-width: 80rem) and (min-height: 45rem),
+  (min-width: 60rem) and (min-height: 90rem) {
+  /* 1280×720보다 큰 가로 화면, 960×1440보다 큰 세로 화면: 24 → 32px, 더 줄지 않는다 */
+  :root {
+    --step-0: clamp(1.5rem, 0.5rem + 1.6vmin, 2rem);
+  }
 }
 
-/* 2. 서체 · 행간 · 간격 ------------------------------------------ */
+/* 2. 서체 · 행간 · 간격*/
 :root {
-  --font-sans:  "Nanum Myeongjo", "Noto Serif KR", serif;               /* 나눔명조: 책 조판 같은 한글 */
-  --font-mono:  "Courier Prime", "Nanum Myeongjo", ui-monospace, monospace;  /* 쿠리어: 타자기로 친 교정지 */
+  --font-sans: 'Nanum Myeongjo', 'Noto Serif KR', serif;
+  --font-mono: 'Courier Prime', 'Nanum Myeongjo', ui-monospace, monospace;
 
-  --leading-tight: 0.95;   /* 헤드라인: 줄을 바짝 붙인다 */
-  --leading-snug:  1.1;    /* 경고창 제목 */
-  --leading-body:  1.55;   /* 본문 */
+  --leading-tight: 0.95; /* 헤드라인 */
+  --leading-snug: 1.1; /* 경고창 제목 */
+  --leading-body: 1.55; /* 본문 */
 
-  /* 간격도 같은 스케일을 쓴다 */
   --space-xs: var(--step--1);
-  --space-s:  var(--step-0);
-  --space-m:  var(--step-1);
-  --space-l:  var(--step-2);
+  --space-s: var(--step-0);
+  --space-m: var(--step-1);
+  --space-l: var(--step-2);
   --space-xl: var(--step-3);
 }
 
-/* 3. 색 ---------------------------------------------------------
-   모든 색은 oklch(명도 L  채도 C  색상 h).
-   oklch의 L은 눈이 느끼는 밝기에 맞춰 만든 값이라,
-   L을 같은 간격으로 내리면 눈에도 같은 간격으로 어두워진다. */
+/* 3. 색 */
 :root {
   /* 먹(K) 단계: L을 97%에서 16%까지 9%씩. 이름은 먹 농도처럼 00~90 */
-  --k-00: oklch(97% 0.008 95);   /* 종이 */
+  --k-00: oklch(97% 0.008 95);
   --k-10: oklch(88% 0.008 95);
   --k-20: oklch(79% 0.008 95);
   --k-30: oklch(70% 0.008 95);
@@ -58,36 +47,34 @@
   --k-60: oklch(43% 0.008 95);
   --k-70: oklch(34% 0.008 95);
   --k-80: oklch(25% 0.008 95);
-  --k-90: oklch(16% 0.008 95);   /* 먹 */
+  --k-90: oklch(16% 0.008 95);
 
   /* 잉크: FOGRA39(코팅지 인쇄 표준)의 C · M · Y · K 100%를 oklch로 옮긴 값 */
   --ink-c: oklch(60.7% 0.209 222);
   --ink-m: oklch(57.7% 0.232 357);
   --ink-y: oklch(89.7% 0.196 102);
   --ink-k: oklch(25% 0.003 0);
-  --sheet: oklch(95.7% 0.005 269);     /* 코팅지의 흰색 */
+  --sheet: oklch(95.7% 0.005 269);
 
-  /* 교정 잉크: 교정부호와 고무도장 */
-  --danger:  oklch(55% 0.21 27);       /* 빨강: 반려 · 인쇄 불가 · 그래도 인쇄 */
-  --notice:  oklch(52% 0.14 255);      /* 파랑: 통과 · 교정 확인 */
+  /* 도장 잉크 */
+  --danger: oklch(55% 0.21 27);
+  --notice: oklch(52% 0.14 255);
 }
 
-/* 종이 질감: 이미지 파일 대신 SVG 노이즈 한 장(feTurbulence). 곱하기로 겹친다 */
+/* 종이 질감 */
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 -.9 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 0 0 0 -2.2 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
-/* 4. 라이트/다크 ------------------------------------------------
-   light-dark(라이트 값, 다크 값). 어느 쪽을 쓸지는 color-scheme(기기 설정)이 고른다.
-   포스터 바탕(화면의 색)과 교정지(종이 · 잉크)는 여기 없다. 모드와 상관없이 같은 색이다. */
+/* 4. 라이트/다크 */
 :root {
-  --room:      light-dark(var(--k-00), var(--k-90));   /* 배경 · 인쇄했을 때의 책상 */
-  --text:      light-dark(var(--k-90), var(--k-00));
+  --room: light-dark(var(--k-00), var(--k-90)); /* 배경 · 인쇄했을 때의 책상 */
+  --text: light-dark(var(--k-90), var(--k-00));
   --text-soft: light-dark(var(--k-60), var(--k-30));
-  --line:      light-dark(var(--k-20), var(--k-70));
-  --surface:   light-dark(var(--k-00), var(--k-80));   /* 경고창(교정 전표) */
-  --button:    light-dark(var(--k-90), var(--k-00));
+  --line: light-dark(var(--k-20), var(--k-70));
+  --surface: light-dark(var(--k-00), var(--k-80)); /* 경고창(교정 전표) */
+  --button: light-dark(var(--k-90), var(--k-00));
   --on-button: light-dark(var(--k-00), var(--k-90));
-  --shadow:    light-dark(oklch(16% 0.008 95 / 0.25), oklch(0% 0 0 / 0.6));
+  --shadow: light-dark(oklch(16% 0.008 95 / 0.25), oklch(0% 0 0 / 0.6));
 }
